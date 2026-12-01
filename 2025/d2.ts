@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 
-const input = await readFile(process.argv[2] ?? "./2025/d2.input.txt", "utf8").then(
-	(i) => i.trim(),
-);
+const input = await readFile(
+	process.argv[2] ?? "./2025/d2.input.txt",
+	"utf8",
+).then((i) => i.trim());
 
 const ranges = input.split(",").map((range) => range.split("-").map(Number));
 
@@ -21,7 +22,7 @@ function isInvalid(id: string) {
 		let allRepeated = true;
 		const testStr = id.substring(0, subdivision);
 		for (let index = subdivision; index < id.length; index += subdivision) {
-			const subSame = testStr === id.substring(index, index + subdivision)
+			const subSame = testStr === id.substring(index, index + subdivision);
 			allRepeated = allRepeated && subSame;
 			if (subdivision === halfPoint && subSame) notHalfSame = false;
 		}
