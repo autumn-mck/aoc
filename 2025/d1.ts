@@ -6,24 +6,18 @@ let zeroStopsCount = 0;
 let zeroTicksCount = 0;
 let position = 50;
 
+function tick(direction: 1 | -1) {
+	position += direction;
+	position %= 100;
+	if (position === -1) position = 99;
+	if (position === 0) zeroTicksCount++;
+}
+
 function rotate(line: string) {
 	const direction = line[0] === "L" ? -1 : 1;
 	const distance = Number(line.slice(1));
-	const change = direction * distance
-	position += change;
-	zeroTicksCount += Math.floor(Math.abs(change / 100));
-	if (position > 100) zeroTicksCount++;
-	position %= 100;
-	if (position < 0) {
-		position += 100;
-		// console.log(position,distance)
-		if (position + distance !== 100) zeroTicksCount++;
-	}
-	if (position === 0) {
-		zeroStopsCount++;
-		zeroTicksCount++;
-	}
-	console.log(line, zeroTicksCount, position)
+	for (let i = 0; i < distance; i++) tick(direction);
+	if (position === 0) zeroStopsCount++;
 }
 
 for await (const line of input.readLines()) {
@@ -33,5 +27,5 @@ for await (const line of input.readLines()) {
 
 // zeroTicksCount += zeroStopsCount;
 
-console.log("Stops at zero:", zeroStopsCount);
-console.log("Ticks at zero:", zeroTicksCount);
+console.log("Stops at zero (P1):", zeroStopsCount);
+console.log("Ticks at zero (P2):", zeroTicksCount);
