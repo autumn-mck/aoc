@@ -30,3 +30,25 @@ const input = await readFile(
 ).then((i) => i.trim());
 
 console.log("P1:", runProgram(input));
+
+function findIdealProgram(inputProgram: string) {
+	const letterCounts: Record<string, number> = {};
+	pattern.split("").forEach((letter) => {
+		letterCounts[letter] = 0;
+	});
+	inputProgram.split("").forEach((letter) => {
+		letterCounts[letter]++;
+	});
+
+	const idealPatternOrder = [
+		pattern[0],
+		...pattern.substring(1).split("").reverse(),
+	];
+	const newProgram = idealPatternOrder
+		.map((char) => char.repeat(letterCounts[char]))
+		.join("");
+
+	return newProgram;
+}
+
+console.log("P2:", runProgram(findIdealProgram(input)));
