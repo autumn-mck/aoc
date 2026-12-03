@@ -1,27 +1,40 @@
 import { readFile } from "node:fs/promises";
 
-function countSquaresFrom(forest: string[], startX: number, startY: number) {
-  if (forest[startY][startX] !== "#") return 0;
+function countSquaresFrom(
+	forest: string[],
+	startX: number,
+	startY: number,
+	allowRotation: boolean,
+) {
+	let squareCount = 0;
+	const maxSquareSize =
+		Math.min(forest.length - startY, forest[0].length - startX) - 1;
+	for (let squareSize = 1; squareSize <= maxSquareSize; squareSize++) {
+		const maxRotation = allowRotation ? squareSize : 1;
+		for (let rotation = 0; rotation < maxRotation; rotation++) {
+			if (
+				forest[startY][startX + rotation] === "#" &&
+				forest[startY + squareSize - rotation][startX] === "#" &&
+				forest[startY + squareSize][startX + squareSize - rotation] === "#" &&
+				forest[startY + rotation][startX + squareSize] === "#"
+			)
+				squareCount++;
+		}
+	}
 
-  let squareCount = 0;
-  const maxSquareSize = Math.min(forest.length - startY, forest[0].length - startX) - 1;
-  for (let squareSize = 1; squareSize <= maxSquareSize; squareSize++) {
-    if (forest[startY + squareSize][startX] === "#" &&forest[startY + squareSize][startX + squareSize] === "#" && forest[startY][startX + squareSize] === "#") squareCount++;
-  }
-
-  return squareCount;
+	return squareCount;
 }
 
-function countAllSquares(forest: string[]) {
-  let squareCount = 0;
+function countAllSquares(forest: string[], allowRotation: boolean) {
+	let squareCount = 0;
 
-  for (let x = 0; x < forest[0].length; x++) {
-    for (let y = 0; y < forest.length; y++) {
-      squareCount += countSquaresFrom(forest, x, y);
-    }
-  }
+	for (let x = 0; x < forest[0].length; x++) {
+		for (let y = 0; y < forest.length; y++) {
+			squareCount += countSquaresFrom(forest, x, y, allowRotation);
+		}
+	}
 
-  return squareCount;
+	return squareCount;
 }
 
 const input = await readFile(
@@ -29,4 +42,5 @@ const input = await readFile(
 	"utf8",
 ).then((i) => i.trim().split("\n"));
 
-console.log("P1:", countAllSquares(input));
+console.log("P1:", countAllSquares(input, false));
+console.log("P2:", countAllSquares(input, true));
